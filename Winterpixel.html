@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Winter Pixel Art</title>
+<meta name="claude:search" content="Winter Pixel Art is a coloring game for children learning English. Students copy a pixel-art picture by clicking squares on an empty grid with a color palette, across 10 winter pictures such as a snowman, penguin and igloo. It has a dark neon gaming look with cyan and magenta pixels.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#14123a;--bg2:#1d1a52;--cy:#19c6ff;--mg:#e03cf5;--pu:#7a3cf0;--tx:#f2f0ff;--cell:min(6.4vw,38px);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#251f70,var(--bg) 60%);color:var(--tx);font-family:"Trebuchet MS",Verdana,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+.bg i{position:fixed;display:block;opacity:.55;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:18px 14px 40px;text-align:center}
+h1{margin:6px 0 4px;font-size:clamp(34px,7vw,66px);letter-spacing:.04em;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--cy),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(224,60,245,.45))}
+.sub{margin:0 0 12px;font-size:clamp(15px,2.4vw,20px);color:#c9c4ff}
+.top{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.count{font-size:20px;font-weight:800;color:var(--cy)}
+.bar{width:min(360px,80vw);height:14px;background:#0d0b2a;border:2px solid var(--pu);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--mg));transition:width .3s}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.dots button{width:30px;height:30px;border:2px solid var(--pu);background:#0d0b2a;color:#c9c4ff;font:700 13px inherit;font-family:inherit;cursor:pointer;padding:0}
+.dots button.on{border-color:var(--cy);box-shadow:0 0 10px var(--cy)}
+.dots button.done{background:linear-gradient(135deg,var(--cy),var(--mg));color:#0d0b2a}
+.boards{display:flex;gap:clamp(14px,4vw,44px);justify-content:center;flex-wrap:wrap}
+.panel h2{margin:0 0 8px;font-size:18px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,var(--cell));grid-template-rows:repeat(12,var(--cell));gap:2px;padding:2px;background:#0d0b2a;border:3px solid var(--cy);box-shadow:0 0 22px rgba(25,198,255,.35);touch-action:none;user-select:none}
+.grid.ref{border-color:var(--mg);box-shadow:0 0 22px rgba(224,60,245,.4)}
+.grid.hide{filter:brightness(0) opacity(.25)}
+.c{background:var(--bg2);cursor:pointer}
+.ref .c{cursor:default}
+.c:hover{outline:2px solid #fff;outline-offset:-2px}
+.ref .c:hover{outline:none}
+.c.bad{outline:3px solid #fff;outline-offset:-3px}
+.tools{margin:18px auto 8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:760px}
+.sw{width:46px;height:46px;border:3px solid #0d0b2a;cursor:pointer;padding:0}
+.sw.sel{border-color:#fff;box-shadow:0 0 0 3px var(--mg),0 0 14px var(--mg)}
+.prev{display:flex;align-items:center;gap:8px;font-weight:700}
+.prev span{width:40px;height:40px;border:3px solid #fff;display:block}
+button.b{font:800 17px "Trebuchet MS",Verdana,sans-serif;color:#fff;background:linear-gradient(135deg,var(--pu),var(--mg));border:0;padding:13px 20px;cursor:pointer;min-height:48px}
+button.b.alt{background:linear-gradient(135deg,#1590d8,var(--cy));color:#071033}
+button.b.ghost{background:#0d0b2a;border:2px solid var(--pu)}
+button.b[aria-pressed=true]{outline:3px solid var(--cy)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+#msg{min-height:44px;margin:12px 0 0;font-size:clamp(20px,3.4vw,30px);font-weight:900}
+#msg.ok{color:var(--cy)}#msg.no{color:#ffd0f4}
+.fl{position:fixed;top:-30px;width:14px;height:14px;z-index:5;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.fl{animation-duration:.01s}.bar b{transition:none}}
+@media (max-width:560px){:root{--cell:min(7vw,26px)}.sw{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<i style="left:4%;top:10%;width:38px;height:38px;background:var(--cy)"></i><i style="left:9%;top:60%;width:56px;height:56px;background:var(--mg)"></i><i style="right:5%;top:14%;width:52px;height:52px;background:var(--pu)"></i><i style="right:8%;top:70%;width:34px;height:34px;background:var(--cy)"></i><i style="left:2%;top:84%;width:18px;height:18px;background:var(--cy)"></i><i style="right:3%;top:48%;width:20px;height:20px;background:var(--mg)"></i><i style="left:14%;top:34%;width:12px;height:12px;background:var(--mg)"></i><i style="right:15%;top:6%;width:12px;height:12px;background:var(--cy)"></i>
+</div>
+<main>
+<h1>WINTER PIXEL ART</h1>
+<p class="sub">Look at the picture and recreate it using the color palette!</p>
+<div class="top"><div class="count" id="count">Picture 1 of 10</div><div class="bar" role="progressbar" aria-label="Completed pictures"><b id="fill"></b></div><div id="done">0 of 10 completed</div></div>
+<div class="dots" id="dots"></div>
+<div class="boards">
+<section class="panel"><h2>Your canvas</h2><div class="grid" id="mine" aria-label="Your canvas"></div></section>
+<section class="panel"><h2 id="rt">Reference picture</h2><div class="grid ref" id="ref" aria-label="Reference picture"></div></section>
+</div>
+<div class="tools" id="pal" role="group" aria-label="Color palette"></div>
+<div class="row"><div class="prev">Selected color: <span id="pv"></span><span id="pn" style="border:0;width:auto;height:auto"></span></div></div>
+<div class="row">
+<button class="b ghost" id="prevB">Previous</button>
+<button class="b ghost" id="nextB">Next</button>
+<button class="b alt" id="restart">Restart</button>
+<button class="b" id="check">Check My Drawing</button>
+</div>
+<div class="row">
+<button class="b ghost" id="hideB" aria-pressed="false">Hide reference</button>
+<button class="b ghost" id="soundB" aria-pressed="true">Sound: on</button>
+</div>
+<p id="msg" role="status" aria-live="polite"></p>
+</main>
+<script>
+const COL={W:['White','#ffffff'],L:['Light blue','#9fdcff'],D:['Dark blue','#2a4bd7'],C:['Cyan','#19e0ff'],P:['Purple','#8a3cf0'],K:['Pink','#ff6fd0'],R:['Red','#ff3b4e'],O:['Orange','#ff9a2e'],Y:['Yellow','#ffe14a'],G:['Green','#2fd86a'],B:['Brown','#8a5a3c'],X:['Black','#0a0a14'],A:['Gray','#8d94a8']};
+const PICS=[
+['Snowman',["....XXXX....","....XXXX....","...XXXXXX...","....WWWW....","...WXWWXW...","...WWOOWW...","....WWWW....","..LLLLLLLL..","..WWWXWWWW..","..WWWWWWWW..","..WWWXWWWW..","...WWWWWW..."]],
+['Christmas Tree',[".....YY.....",".....GG.....","....GGGG....","....GRGG....","...GGGGGG...","...GGGGRG...","..GGRGGGGG..","..GGGGGGRG..",".GGGGGGGGGG.",".....BB.....",".....BB.....","....BBBB...."]],
+['Snowflake',[".....DD.....","..D..DD..D..","...D.LL.D...","....DLLD....",".....WW.....","DLLLLWWLLLLD","DLLLLWWLLLLD",".....WW.....","....DLLD....","...D.LL.D...","..D..DD..D..",".....DD....."]],
+['Winter Mitten',["....PPPP....","...PPPPPP...","...PKPKPP...","...PPKPPPP..","...PKPKPPPP.","...PPKPPPPP.","...PPPPPPP..","...PPPPPP...","...WWWWWW...","...WWWWWW...","...WWWWWW...","...WWWWWW..."]],
+['Penguin',["....XXXX....","...XXXXXX...","...XWXXWX...","...XXOOXX...","..XXWWWWXX..","..XXWWWWXX..",".XXXWWWWXXX.",".XXXWWWWXXX.","..XXWWWWXX..","...XWWWWX...","..OOO..OOO..","LLLLLLLLLLLL"]],
+['Igloo',["....WWWW....","..WWWLWWWW..",".WWLWWWWLWW.",".WWWWWWWWWW.","WWLWWWWWWLWW","WWWWDDDDWWWW","WLWWDDDDWWLW","WWWWDDDDWWWW","WWLWDDDDWLWW","WWWWDDDDWWWW","LLLLLLLLLLLL","LLLLLLLLLLLL"]],
+['Hot Chocolate',[".....W..W...","....W..W....","..WWWWWWWW..","..BBBBBBBB..","..RRRRRRRR..","..RKKKKKKRRR","..RRRRRRRR.R","..RRRRRRRRRR","..RKKKKKKR..","...RRRRRR...","....RRRR....","..BBBBBBBB.."]],
+['Winter Hat',["....WWWW....","....WWWW....","...RRRRRR...","..RRRRRRRR..","..RPRRRRPR..",".RRRRRRRRRR.",".RDRRDRRDRR.",".RRRRRRRRRR.",".WWWWWWWWWW.",".WDWDWDWDWW.",".WWWWWWWWWW.","............"]],
+['Polar Bear',["..WW....WW..",".WAWWWWWWAW.","..WWWWWWWW..","..WXWWWWXW..","..WWWWWWWW..","..WWAXXAWW..","..WWWAAWWW..","...WWWWWW...","..WWWWWWWW..","..WWWWWWWW..","..AA....AA..","LLLLLLLLLLLL"]],
+['Winter Cabin',[".....RR..BB.","....RRRR.BB.","...RRRRRRRR.","..RRRRRRRRRR",".WWWWWWWWWW.",".BBBBBBBBBB.",".BYYBBBDDBB.",".BYYBBBDDBB.",".BBBBBBDDBB.",".BBBBBBDDBB.","WWWWWWWWWWWW","LLLLLLLLLLLL"]]
+].map(([n,r])=>({n,m:r.map(s=>s.split('').map(c=>c==='.'?'':c))}));
+const N=12,KEY='winterPixelArtV1';
+let cur=0,sel='W',paint=false,sound=true,hidden=false;
+let st={grids:PICS.map(()=>Array(N*N).fill('')),done:PICS.map(()=>false)};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.grids&&s.grids.length===10)st=s}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+let ac=null;
+function beep(f,d,t){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const mine=$('mine'),ref=$('ref');
+for(let i=0;i<N*N;i++){for(const g of [mine,ref]){const d=document.createElement('div');d.className='c';d.dataset.i=i;g.appendChild(d)}}
+function drawRef(){const m=PICS[cur].m;[...ref.children].forEach((d,i)=>{const c=m[Math.floor(i/N)][i%N];d.style.background=c?COL[c][1]:''})}
+function drawMine(){const g=st.grids[cur];[...mine.children].forEach((d,i)=>{d.style.background=g[i]?COL[g[i]][1]:'';d.classList.remove('bad')})}
+function setCell(i,erase){const c=erase?'':sel;if(st.grids[cur][i]===c)return;st.grids[cur][i]=c;const d=mine.children[i];d.style.background=c?COL[c][1]:'';d.classList.remove('bad');st.done[cur]=false;beep(c?520:260,.05);save();stats()}
+let eraser=false;
+function cellAt(e){const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.parentNode===mine?+t.dataset.i:null}
+mine.addEventListener('pointerdown',e=>{const i=cellAt(e);if(i===null)return;paint=true;setCell(i,eraser);e.preventDefault()});
+mine.addEventListener('pointermove',e=>{if(!paint)return;const i=cellAt(e);if(i!==null)setCell(i,eraser)});
+addEventListener('pointerup',()=>paint=false);
+function stats(){const n=st.done.filter(Boolean).length;$('count').textContent='Picture '+(cur+1)+' of 10';$('done').textContent=n+' of 10 completed';$('fill').style.width=n*10+'%';
+[...$('dots').children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',st.done[i])})}
+function show(i){cur=((i%10)+10)%10;drawRef();drawMine();$('rt').textContent='Reference picture';$('msg').textContent='';$('msg').className='';stats()}
+const pal=$('pal');
+Object.entries(COL).forEach(([k,[n,h]])=>{const b=document.createElement('button');b.className='sw';b.style.background=h;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>pick(k);b.dataset.k=k;pal.appendChild(b)});
+const er=document.createElement('button');er.className='b ghost';er.textContent='Eraser';er.onclick=()=>pick('ERASER');pal.appendChild(er);
+function pick(k){eraser=k==='ERASER';if(!eraser)sel=k;[...pal.children].forEach(b=>b.classList.toggle('sel',eraser?b===er:b.dataset.k===sel));
+$('pv').style.background=eraser?'repeating-conic-gradient(#555 0 25%,#999 0 50%) 0 0/12px 12px':COL[sel][1];$('pn').textContent=eraser?'Eraser':COL[sel][0];beep(660,.04)}
+for(let i=0;i<10;i++){const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Picture '+(i+1)+': '+PICS[i].n);b.onclick=()=>show(i);$('dots').appendChild(b)}
+$('prevB').onclick=()=>show(cur-1);$('nextB').onclick=()=>show(cur+1);
+$('restart').onclick=()=>{st.grids[cur]=Array(N*N).fill('');st.done[cur]=false;save();drawMine();stats();$('msg').textContent='';$('msg').className=''};
+$('check').onclick=()=>{const m=PICS[cur].m,g=st.grids[cur];let bad=0;
+[...mine.children].forEach((d,i)=>{const w=m[Math.floor(i/N)][i%N];const ok=(g[i]||'')===w;d.classList.toggle('bad',false);if(!ok)bad++});
+const msg=$('msg');
+if(!bad){msg.textContent='Amazing! You did it!';msg.className='ok';st.done[cur]=true;save();stats();celebrate();[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.15,'triangle'),k*130))}
+else{msg.textContent='Almost there! Keep trying!';msg.className='no';beep(200,.25,'sawtooth')}};
+$('hideB').onclick=e=>{hidden=!hidden;ref.classList.toggle('hide',hidden);e.target.textContent=hidden?'Show reference':'Hide reference';e.target.setAttribute('aria-pressed',hidden)};
+$('soundB').onclick=e=>{sound=!sound;e.target.textContent='Sound: '+(sound?'on':'off');e.target.setAttribute('aria-pressed',sound)};
+function celebrate(){const cs=['#19e0ff','#e03cf5','#ffffff','#8a3cf0','#9fdcff'];for(let i=0;i<46;i++){const f=document.createElement('div');f.className='fl';f.style.left=Math.random()*100+'vw';f.style.background=cs[i%5];f.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),3500)}}
+pick('W');show(0);
+</script>
+</body>
+</html>
